@@ -1,0 +1,33 @@
+name: Validate Vue Content Mapper
+
+on:
+  push:
+    branches: ['validate/vue-6303']
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true
+          ref: 'ff36cc934137ae4487c3dc0facb6a6d4c8382bb8'
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: npm run test
